@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unspoken — Quiet Human Experiences</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Crimson Pro', serif;
+            background-color: #fdfcf8;
+            color: #1a1a1a;
+        }
+        .font-sans { font-family: 'Inter', sans-serif; }
+        .paper-texture {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 9999;
+            background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+        }
+        .fade-in {
+            animation: fadeIn 0.7s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;  
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="selection:bg-[#e5e1d8]">
+    <div class="paper-texture"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-[#fdfcf8]/90 backdrop-blur-md z-50 border-b border-[#e5e1d8]">
+        <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div onclick="navigateTo('home')" class="text-xl tracking-tight cursor-pointer hover:opacity-70 transition-opacity">
+                Unspoken
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-8 text-sm font-sans font-medium text-[#4a4a4a]">
+                <button onclick="navigateTo('home')" class="nav-link hover:text-black transition-colors" data-page="home">Home</button>
+                <button onclick="navigateTo('blog')" class="nav-link hover:text-black transition-colors" data-page="blog">Blog</button>
+                <button onclick="navigateTo('about')" class="nav-link hover:text-black transition-colors" data-page="about">About</button>
+                <button onclick="navigateTo('contact')" class="nav-link hover:text-black transition-colors" data-page="contact">Contact</button>
+            </div>
+
+            <button class="md:hidden" onclick="toggleMobileMenu()">
+                <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#fdfcf8] border-b border-[#e5e1d8] px-6 py-8 flex flex-col space-y-6 fade-in">
+            <button onclick="navigateTo('home')" class="text-left text-lg">Home</button>
+            <button onclick="navigateTo('blog')" class="text-left text-lg">Blog</button>
+            <button onclick="navigateTo('about')" class="text-left text-lg">About</button>
+            <button onclick="navigateTo('contact')" class="text-left text-lg">Contact</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="app-root" class="max-w-5xl mx-auto px-6 min-h-[calc(100vh-80px)] pt-20">
+        <!-- Content will be injected here -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#fdfcf8] border-t border-[#e5e1d8] py-16 px-6 mt-20">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="space-y-4">
+                <h3 class="text-xl">Unspoken</h3>
+                <p class="text-sm text-[#6b6b6b] leading-relaxed max-w-xs font-sans">
+                    A quiet corner for the thoughts we usually keep to ourselves. No noise, just reflection.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-8 font-sans">
+                <div class="space-y-4">
+                    <h4 class="text-xs uppercase tracking-widest font-bold">Explore</h4>
+                    <ul class="text-sm space-y-2 text-[#6b6b6b]">
+                        <li><button onclick="navigateTo('blog')" class="hover:text-black">All Posts</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-black">About</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-black">Contact</button></li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="text-xs uppercase tracking-widest font-bold">Legal</h4>
+                    <ul class="text-sm space-y-2 text-[#6b6b6b]">
+                        <li><button onclick="navigateTo('privacy')" class="hover:text-black">Privacy Policy</button></li>
+                        <li><button onclick="navigateTo('terms')" class="hover:text-black">Terms of Use</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="space-y-4 font-sans">
+                <h4 class="text-xs uppercase tracking-widest font-bold">Newsletter</h4>
+                <p class="text-xs text-[#6b6b6b]">A quiet thought, once a week.</p>
+                <div class="flex gap-2">
+                    <input type="email" placeholder="Your email" class="bg-transparent border-b border-[#e5e1d8] py-2 text-sm focus:outline-none focus:border-black transition-colors w-full">
+                    <button class="text-sm uppercase tracking-widest font-bold hover:opacity-50">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-5xl mx-auto mt-16 pt-8 border-t border-[#e5e1d8] flex justify-between items-center text-[10px] uppercase tracking-[0.2em] text-[#9b9b9b] font-sans">
+            <span>© 2024 Unspoken. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        const POSTS = [
+            {
+                id: 1,
+                title: "The weight of a Tuesday afternoon",
+                excerpt: "There is a specific kind of silence that arrives at 3:00 PM on a weekday, when the world feels like it's holding its breath.",
+                content: "It isn’t a heavy weight, exactly. It’s more like the pressure of a thumb against a soft fruit. You’re sitting there, perhaps in an office or a quiet kitchen, and the light hits the floor in a way that feels intensely familiar yet entirely unreachable.\n\nWe spend so much time talking about the big moments—the promotions, the breakups, the departures. But we rarely talk about the Tuesday afternoon stillness. The moment you realize you are exactly where you are, and for a second, the momentum of 'becoming' just stops.\n\nIn that gap, there isn’t sadness. There isn’t joy either. It’s just existence, stripped of its narrative. You are a person in a room, and the dust motes are dancing in a sunbeam, and for some reason, it feels like it might break your heart.",
+                category: "Quiet Realisations",
+                date: "Oct 12, 2023",
+                readTime: "3 min"
+            },
+            {
+                id: 2,
+                title: "The things we don't say to old friends",
+                excerpt: "A look at the unspoken script we follow when meeting someone who knew a version of us that no longer exists.",
+                content: "We met for coffee. It had been four years. We talked about jobs, about the city, about who was getting married. We followed the script perfectly.\n\nBut underneath the script, there was a secondary conversation we weren't having. I wanted to say: 'I don't recognize the person you remember.' I wanted to ask: 'Do you still have that fear of the dark you told me about when we were twenty?'\n\nInstead, we stayed in the shallow water. We protected the versions of ourselves we had carefully constructed. There is a specific grief in being known by someone who no longer knows you at all. We left the cafe feeling full of caffeine and empty of everything else.",
+                category: "Unspoken Regrets",
+                date: "Sept 28, 2023",
+                readTime: "5 min"
+            },
+            {
+                id: 3,
+                title: "The social tax of leaving early",
+                excerpt: "Why we feel the need to invent a tragedy just to go home and be alone with our thoughts.",
+                content: "The party was fine. The people were kind. But at 9:30 PM, I felt the internal battery hit zero.\n\nIn our culture, 'I've had enough social interaction' is rarely seen as a valid excuse. We feel we must perform a reason—a headache, an early morning, a dog that needs walking. We apologize for our boundaries as if they are character flaws.\n\nThe quietest social rule is that you must always want to be 'out.' Choosing the silence of your own living room over the noise of a crowd is often interpreted as a rejection of others, rather than an embrace of oneself.",
+                category: "Silent Social Rules",
+                date: "Nov 02, 2023",
+                readTime: "4 min"
+            }
+        ];
+
+        const root = document.getElementById('app-root');
+
+        function navigateTo(page, id = null) {
+            window.scrollTo(0, 0);
+            document.getElementById('mobile-menu').classList.add('hidden');
+            
+            if (page === 'home') renderHome();
+            else if (page === 'blog') renderBlog();
+            else if (page === 'about') renderAbout();
+            else if (page === 'contact') renderContact();
+            else if (page === 'post') renderPost(id);
+            else if (page === 'privacy') renderLegal("Privacy Policy");
+            else if (page === 'terms') renderLegal("Terms of Use");
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function renderHome() {
+            const recent = POSTS.slice(0, 3).map(post => generatePostHtml(post)).join('');
+            root.innerHTML = `
+                <div class="fade-in">
+                    <section class="pt-20 pb-24 border-b border-[#e5e1d8]">
+                        <div class="max-w-3xl">
+                            <h1 class="text-4xl md:text-6xl leading-[1.1] mb-8">The small things we usually keep to ourselves.</h1>
+                            <p class="text-lg md:text-xl text-[#6b6b6b] leading-relaxed italic">A minimalist space dedicated to the quiet realizations, subtle regrets, and unspoken rules of being human.</p>
+                        </div>
+                    </section>
+                    <section class="py-24">
+                        <div class="flex justify-between items-end mb-12">
+                            <h2 class="text-xs font-sans uppercase tracking-[0.3em] font-bold text-[#9b9b9b]">Recent Thoughts</h2>
+                            <button onclick="navigateTo('blog')" class="text-xs font-sans border-b border-black pb-1">View all posts</button>
+                        </div>
+                        <div class="divide-y divide-[#f0eee8]">${recent}</div>
+                    </section>
+                </div>
+            `;
+        }
+
+        function generatePostHtml(post) {
+            return `
+                <article onclick="navigateTo('post', ${post.id})" class="group cursor-pointer py-10 border-b border-[#f0eee8] fade-in">
+                    <div class="flex items-center gap-4 text-[11px] font-sans uppercase tracking-widest text-[#9b9b9b] mb-4">
+                        <span>${post.category}</span>
+                        <span class="w-1 h-1 bg-[#d1cec4] rounded-full"></span>
+                        <span>${post.date}</span>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl mb-4 group-hover:opacity-60 transition-opacity leading-tight">${post.title}</h3>
+                    <p class="text-[#6b6b6b] text-base leading-relaxed mb-6 max-w-2xl line-clamp-2">${post.excerpt}</p>
+                    <button class="flex items-center text-xs font-sans font-bold uppercase tracking-widest">Read More →</button>
+                </article>
+            `;
+        }
+
+        function renderBlog() {
+            const all = POSTS.map(post => generatePostHtml(post)).join('');
+            root.innerHTML = `
+                <div class="pt-20 pb-24 fade-in">
+                    <header class="mb-20">
+                        <h1 class="text-4xl md:text-5xl mb-6">Archive</h1>
+                        <p class="text-[#6b6b6b] italic">A chronological journey through quiet moments.</p>
+                    </header>
+                    <div class="max-w-4xl divide-y divide-[#f0eee8]">${all}</div>
+                </div>
+            `;
+        }
+
+        function renderPost(id) {
+            const post = POSTS.find(p => p.id === id);
+            const contentHtml = post.content.split('\n\n').map(p => `<p class="text-lg md:text-xl leading-relaxed text-[#2c2c2c] mb-8 text-justify">${p}</p>`).join('');
+            root.innerHTML = `
+                <div class="pt-20 pb-24 fade-in">
+                    <button onclick="navigateTo('blog')" class="text-[11px] font-sans uppercase tracking-widest text-[#9b9b9b] mb-12 hover:text-black">← Back to archive</button>
+                    <article class="max-w-2xl mx-auto">
+                        <header class="mb-16 text-center">
+                            <div class="flex justify-center items-center gap-4 text-[11px] font-sans uppercase tracking-widest text-[#9b9b9b] mb-6">
+                                <span>${post.category}</span>
+                                <span class="w-1 h-1 bg-[#d1cec4] rounded-full"></span>
+                                <span>${post.date}</span>
+                            </div>
+                            <h1 class="text-3xl md:text-5xl leading-tight mb-8">${post.title}</h1>
+                        </header>
+                        <div>${contentHtml}</div>
+                    </article>
+                </div>
+            `;
+        }
+
+        function renderAbout() {
+            root.innerHTML = `
+                <div class="pt-20 pb-24 max-w-2xl mx-auto fade-in">
+                    <h1 class="text-4xl md:text-5xl mb-12">The need for silence.</h1>
+                    <div class="space-y-8 text-lg leading-relaxed text-[#4a4a4a]">
+                        <p>This website was born out of a realization that the internet has become very loud.</p>
+                        <p>But some of the most profound human experiences are the quiet ones.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderContact() {
+            root.innerHTML = `
+                <div class="pt-20 pb-24 max-w-2xl mx-auto fade-in">
+                    <h1 class="text-4xl md:text-5xl mb-8 text-center">Write to me quietly.</h1>
+                    <form class="space-y-12 mt-16 font-sans">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                            <input type="text" placeholder="Name" class="bg-transparent border-b border-[#e5e1d8] py-2 focus:outline-none focus:border-black transition-colors">
+                            <input type="email" placeholder="Email" class="bg-transparent border-b border-[#e5e1d8] py-2 focus:outline-none focus:border-black transition-colors">
+                        </div>
+                        <textarea placeholder="Your thought" rows="6" class="w-full bg-transparent border-b border-[#e5e1d8] py-2 focus:outline-none focus:border-black transition-colors resize-none"></textarea>
+                        <div class="text-center">
+                            <button type="button" class="bg-black text-white px-12 py-4 text-xs uppercase tracking-widest font-bold">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+        }
+
+        function renderLegal(title) {
+            root.innerHTML = `<div class="pt-20 pb-24 max-w-2xl mx-auto fade-in"><h1 class="text-3xl mb-12">${title}</h1><p class="text-[#6b6b6b] font-sans">Content placeholder for ${title.toLowerCase()}.</p></div>`;
+        }
+
+        // Initialize
+        renderHome();
+    </script>
+</body>
+</html>
